@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Project: cat-adoption-form -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cat adoption and care registration form demo for QA testing.">
+  <title>Cat Adoption &amp; Care Registration</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      color-scheme: light;
+      --ink: #302b27;
+      --muted: #81776e;
+      --accent: #c97945;
+      --accent-dark: #a95e31;
+      --accent-soft: #fff1e7;
+      --line: #eee4db;
+      --surface: #ffffff;
+      --page: #fbf7f2;
+      --focus: rgba(201, 121, 69, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 42px 18px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.55;
+    }
+
+    .page-shell {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 8px 20px 34px;
+    }
+
+    .hero-icon {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 19px;
+      background: var(--accent-soft);
+      font-size: 29px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      margin: 0 auto;
+      color: var(--muted);
+    }
+
+    .adoption-form {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 18px 55px rgba(77, 54, 36, .06);
+    }
+
+    .form-section {
+      padding: 34px 40px 38px;
+    }
+
+    .form-section + .form-section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-number {
+      display: grid;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 3px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 23px 22px;
+    }
+
+    .field {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    label, legend {
+      display: block;
+      margin-bottom: 8px;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    legend { padding: 0; }
+
+    .required { color: #c44d3d; }
+
+    input:not([type='radio']):not([type='checkbox']),
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #e6ddd5;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .92rem;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #aaa098;
+    }
+
+    small {
+      display: block;
+      margin-top: 7px;
+      color: #958a80;
+      font-size: .76rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-grid-inline {
+      grid-template-columns: repeat(3, max-content);
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      margin: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fffdfa;
+      font-size: .85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .choice:has(input:checked) {
+      border-color: #e5b18f;
+      background: #fff8f2;
+    }
+
+    .choice input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .hidden-note {
+      display: flex;
+      gap: 13px;
+      margin: 0 40px;
+      padding: 16px 18px;
+      border: 1px dashed #e5c7b2;
+      border-radius: 12px;
+      background: #fffaf6;
+      color: var(--accent-dark);
+    }
+
+    .hidden-note > span { font-size: 1.2rem; }
+
+    .hidden-note strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: .87rem;
+    }
+
+    .hidden-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 30px;
+      padding: 22px 40px;
+      border-top: 1px solid var(--line);
+      background: #fffdfa;
+    }
+
+    .form-footer p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    button {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--accent-dark);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .page-footer {
+      padding: 24px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .82rem;
+    }
+
+    .page-footer span { color: #d16e59; }
+
+    @media (max-width: 640px) {
+      body { padding: 24px 12px; }
+      .hero { padding: 8px 10px 26px; }
+      .form-section { padding: 26px 20px 30px; }
+
+      .field-grid, .choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-grid-inline { grid-template-columns: 1fr; }
+      .hidden-note { margin: 0 20px; }
+
+      .form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .form-footer button { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page-shell">
+
+    <header class="hero">
+      <div class="hero-icon" aria-hidden="true">🐾</div>
+      <p class="eyebrow">A little love. A forever home.</p>
+      <h1>Find Your Purrfect Friend!</h1>
+      <p class="hero-copy">
+        Complete this form to tell us about yourself and
+        the kind of furry friend you hope to welcome home.
+      </p>
+    </header>
+
+    <form class="adoption-form" action="#" method="get">
+
+      <!-- SECTION 01: PERSONAL INFORMATION -->
+      <section class="form-section" aria-labelledby="personal-heading">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2 id="personal-heading">Personal information</h2>
+            <p>First, let's get to know you.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+
+          <!-- Text field -->
+          <div class="field">
+            <label for="full-name">
+              Full name <span class="required">*</span>
+            </label>
+            <input
+              id="full-name"
+              name="full_name"
+              type="text"
+              placeholder="e.g. Emily Johnson"
+              value="Emily Johnson"
+              required
+            >
+            <small>Text field</small>
+          </div>
+
+          <!-- Input text field -->
+          <div class="field">
+            <label for="email">
+              Email address <span class="required">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="e.g. emily@example.com"
+              value="emily.johnson@example.com"
+              required
+            >
+            <small>Input text field</small>
+          </div>
+
+          <!-- Input number field -->
+          <div class="field">
+            <label for="cats-owned">
+              Number of cats you currently own
+            </label>
+            <input
+              id="cats-owned"
+              name="cats_owned"
+              type="number"
+              min="0"
+              max="999999"
+              step="1"
+              value="2"
+              placeholder="Enter a number"
+            >
+            <small>Input number field</small>
+          </div>
+
+          <!-- Input large text field -->
+          <div class="field field-full">
+            <label for="cat-experience">
+              Tell us about your experience with cats
+            </label>
+            <textarea
+              id="cat-experience"
+              name="cat_experience"
+              rows="5"
+              maxlength="1000"
+              placeholder="Share your experience, lifestyle, and why you want to adopt a cat."
+            >I have been a cat lover since childhood and currently have two cats at home. I understand the importance of regular veterinary checkups, proper nutrition, grooming, and creating a safe environment for cats. I would love to adopt another cat and provide it with a happy and comfortable home.</textarea>
+            <small>Input large text field · Up to 1,000 characters</small>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 02: ADOPTION PREFERENCES -->
+      <section class="form-section" aria-labelledby="preferences-heading">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2 id="preferences-heading">Adoption preferences</h2>
+            <p>What would make your purrfect match?</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+
+          <!-- Single selection -->
+          <fieldset class="field field-full">
+            <legend>
+              Which type of cat would you prefer?
+              <span class="required">*</span>
+            </legend>
+
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="cat_age" value="kitten" required>
+                Kitten (under 6 months)
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="cat_age" value="young">
+                Young cat (6 months–2 years)
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="cat_age" value="adult" checked>
+                Adult cat (2–7 years)
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="cat_age" value="senior">
+                Senior cat (over 7 years)
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="cat_age" value="no_preference">
+                No preference
+              </label>
+            </div>
+
+            <small>Allow to add works right: single selection</small>
+          </fieldset>
+
+          <!-- Multi selection -->
+          <fieldset class="field field-full">
+            <legend>What personality traits do you prefer?</legend>
+
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="affectionate" checked>
+                Friendly and affectionate
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="playful" checked>
+                Playful and energetic
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="calm">
+                Calm and quiet
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="independent">
+                Independent
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="children">
+                Good with children
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="personality[]" value="pets">
+                Good with other pets
+              </label>
+            </div>
+
+            <small>Allow to add works right: multi selection</small>
+          </fieldset>
+
+          <!-- Drop-down list -->
+          <div class="field">
+            <label for="cat-breed">
+              Which cat breed are you interested in?
+            </label>
+
+            <select id="cat-breed" name="cat_breed">
+              <option value="" selected disabled>
+                Select your preferred cat breed
+              </option>
+              <option value="british_shorthair">British Shorthair</option>
+              <option value="scottish_fold">Scottish Fold</option>
+              <option value="persian">Persian</option>
+              <option value="maine_coon">Maine Coon</option>
+              <option value="siamese">Siamese</option>
+              <option value="ragdoll">Ragdoll</option>
+              <option value="bengal">Bengal</option>
+              <option value="domestic_shorthair">Domestic Shorthair</option>
+              <option value="sphynx">Sphynx</option>
+              <option value="no_preference">No Preference</option>
+            </select>
+
+            <small>Drop-down list</small>
+          </div>
+
+          <!-- Date -->
+          <div class="field">
+            <label for="adoption-date">Preferred adoption date</label>
+            <input
+              id="adoption-date"
+              name="adoption_date"
+              type="date"
+              value="2027-01-20"
+            >
+            <small>Allow to add works right: Date</small>
+          </div>
+
+          <!-- Time -->
+          <div class="field">
+            <label for="visit-time">Preferred visit time</label>
+            <input
+              id="visit-time"
+              name="visit_time"
+              type="time"
+              value="10:30"
+            >
+            <small>Allow to add works right: Time</small>
+          </div>
+
+          <!-- Date and Time -->
+          <div class="field">
+            <label for="consultation">
+              Preferred consultation appointment
+            </label>
+            <input
+              id="consultation"
+              name="consultation_datetime"
+              type="datetime-local"
+              value="2027-01-25T14:30"
+            >
+            <small>Allow to add works right: Date and Time</small>
+          </div>
+
+          <!-- Communication preferences -->
+          <fieldset class="field field-full">
+            <legend>How would you like us to contact you?</legend>
+
+            <div class="choice-grid choice-grid-inline">
+              <label class="choice">
+                <input type="checkbox" name="communication[]" value="email" checked>
+                Email
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="communication[]" value="sms">
+                SMS
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="communication[]" value="phone">
+                Phone call
+              </label>
+            </div>
+
+            <small>Allow to add works right: Communication preferences</small>
+          </fieldset>
+
+        </div>
+      </section>
+
+      <!-- Hidden fields -->
+      <input type="hidden" name="form_source" value="cat_adoption_campaign">
+      <input type="hidden" name="campaign_id" value="CAT2027_001">
+      <input type="hidden" name="form_version" value="2.0">
+      <input type="hidden" name="user_type" value="prospective_adopter">
+      <input type="hidden" name="referral_code" value="PURR2027">
+
+      <div class="hidden-note">
+        <span aria-hidden="true">🔒</span>
+        <div>
+          <strong>Hidden fields included</strong>
+          <p>
+            Campaign and form metadata are included in the form
+            submission but are not displayed to the visitor.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <p><span class="required">*</span> Required fields</p>
+        <button type="submit">
+          Submit adoption form <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+    </form>
+
+    <footer class="page-footer">
+      Made with <span aria-label="love">♥</span> for cats everywhere.
+    </footer>
+
+  </main>
+</body>
+</html>
